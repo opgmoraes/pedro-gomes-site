@@ -29,6 +29,7 @@ export default function HeroAssembly() {
       const cards = select('.build-card');
       const cursors = select('.agent-cursor');
       const targets = [words[0], words[1], words[2], cards[0], cards[1], cards[2], cards[3]];
+      const compact = window.innerWidth < 700;
       gsap.set([...words, ...cards, ...select('.hero-copy'), ...select('.hero-actions'), ...select('.hero-footnote')], { clearProps: 'all' });
       tl = gsap.timeline({ onComplete: () => setPlaying(false) });
       tl.set(words, { autoAlpha: .38 });
@@ -48,7 +49,7 @@ export default function HeroAssembly() {
         const at = .12 + index * .39;
         tl.to(cursor, { autoAlpha: 1, duration: .12 }, at);
         tl.to(cursor, { x: p.x, y: p.y, duration: .44, ease: 'power2.inOut' }, at);
-        tl.fromTo(target, { x: index % 2 ? 52 : -52, y: 18, rotation: index % 2 ? 3 : -3, autoAlpha: index < 3 ? .38 : 0, scale: .94 },
+        tl.fromTo(target, { x: index < 3 ? (compact ? 0 : (index % 2 ? 20 : -20)) : (index % 2 ? 52 : -52), y: index < 3 ? 10 : 18, rotation: index < 3 ? 0 : (index % 2 ? 3 : -3), autoAlpha: index < 3 ? .38 : 0, scale: .94 },
           { x: 0, y: 0, rotation: 0, autoAlpha: 1, scale: 1, duration: .52, ease: 'back.out(1.4)' }, at + .28);
         tl.to(cursor, { scale: .78, duration: .08, yoyo: true, repeat: 1 }, at + .47);
         if (index === 2) tl.to(target, { color: '#167c78', duration: .22 }, at + .68);
