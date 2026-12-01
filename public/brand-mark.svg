@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">Pedro Gomes — marca de conexão</title>
-  <rect width="128" height="128" rx="31" fill="#101F31"/>
-  <path d="M31 89V41h30c18 0 27 8 27 22S79 85 61 85H45" fill="none" stroke="#F5F4EF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M88 69h13v20H83" fill="none" stroke="#B8DD63" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="101" cy="49" r="7" fill="#B8DD63"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-labelledby="title">
+  <title id="title">Pedro Gomes — monograma PG</title>
+  <defs>
+    <mask id="cut">
+      <rect width="320" height="400" fill="#fff"/>
+      <path d="M82 81c0-6 6-9 12-7l61 24c18 7 20 24 2 32l-61 29c-7 3-14-1-14-8z" fill="#000"/>
+      <path d="M27 307c7-22 27-43 62-60l199-87v21L97 268c-34 16-57 36-70 66z" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)">
+    <path d="M28 307V60C28 22 57 3 93 16l134 49c41 15 61 37 61 70 0 26-14 45-45 59L91 263c-35 16-55 32-63 44z" fill="#167c78"/>
+    <path d="M288 180v101h-88c-19 0-31 9-31 25 0 15 11 24 30 24h26v-13h-21c-9 0-15-4-15-11 0-8 6-12 16-12h83v56c0 30-22 49-53 49H130c-59 0-94-27-94-66 0-30 18-52 55-69z" fill="#101f31"/>
+  </g>
 </svg>

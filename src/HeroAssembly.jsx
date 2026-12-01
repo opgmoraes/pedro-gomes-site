@@ -3,8 +3,8 @@ import gsap from 'gsap';
 import { ArrowRight, Bot, Check, LayoutDashboard, Mail, MessageCircle, MousePointer2, Sparkles } from 'lucide-react';
 
 const agents = [
-  ['#8568d8', 'Ideia'], ['#167c78', 'Interface'], ['#d77879', 'Contexto'],
-  ['#8eaa32', 'Agente'], ['#3989bf', 'Revisão'],
+  ['#167c78', 'Ideia'], ['#101f31', 'Interface'], ['#8aab3e', 'Contexto'],
+  ['#4382a0', 'Agente'], ['#617580', 'Revisão'],
 ];
 
 export default function HeroAssembly() {
