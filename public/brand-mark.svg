@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Marca de Pedro Gomes</title>
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="#0B4945"/>
+  <path d="M39 93V35h32c13 0 22 8 22 20s-9 20-22 20H39" fill="none" stroke="#F8FAF6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="91" cy="75" r="9" fill="#C9F278"/>
+</svg>
