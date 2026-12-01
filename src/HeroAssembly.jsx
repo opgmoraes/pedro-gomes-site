@@ -31,23 +31,24 @@ export default function HeroAssembly() {
       const targets = [words[0], words[1], words[2], cards[0], cards[1], cards[2], cards[3]];
       gsap.set([...words, ...cards, ...select('.hero-copy'), ...select('.hero-actions'), ...select('.hero-footnote')], { clearProps: 'all' });
       tl = gsap.timeline({ onComplete: () => setPlaying(false) });
-      tl.set(words, { autoAlpha: 0 });
+      tl.set(words, { autoAlpha: .38 });
       tl.set(cards, { autoAlpha: 0 });
-      tl.set(select('.hero-copy, .hero-actions, .hero-footnote'), { autoAlpha: 0, y: 14 });
+      tl.set(select('.hero-copy, .hero-actions, .hero-footnote'), { autoAlpha: .95, y: 5 });
       tl.set(cursors, { autoAlpha: 0 });
       const starts = [
-        { x: -50, y: heroRect.height * .16 }, { x: heroRect.width + 15, y: 20 },
+        { x: heroRect.width * .14, y: heroRect.height * .1 }, { x: heroRect.width + 15, y: 20 },
         { x: heroRect.width * .8, y: heroRect.height + 10 }, { x: -30, y: heroRect.height * .76 },
         { x: heroRect.width + 15, y: heroRect.height * .8 },
       ];
       cursors.forEach((cursor, i) => tl.set(cursor, starts[i], 0));
+      tl.set(cursors[0], { autoAlpha: 1 }, 0);
       targets.forEach((target, index) => {
         const cursor = cursors[index % cursors.length];
         const p = place(target, index % 2 ? 8 : -8, 10);
         const at = .12 + index * .39;
         tl.to(cursor, { autoAlpha: 1, duration: .12 }, at);
         tl.to(cursor, { x: p.x, y: p.y, duration: .44, ease: 'power2.inOut' }, at);
-        tl.fromTo(target, { x: index % 2 ? 52 : -52, y: 18, rotation: index % 2 ? 3 : -3, autoAlpha: 0, scale: .94 },
+        tl.fromTo(target, { x: index % 2 ? 52 : -52, y: 18, rotation: index % 2 ? 3 : -3, autoAlpha: index < 3 ? .38 : 0, scale: .94 },
           { x: 0, y: 0, rotation: 0, autoAlpha: 1, scale: 1, duration: .52, ease: 'back.out(1.4)' }, at + .28);
         tl.to(cursor, { scale: .78, duration: .08, yoyo: true, repeat: 1 }, at + .47);
         if (index === 2) tl.to(target, { color: '#167c78', duration: .22 }, at + .68);

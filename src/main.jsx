@@ -21,7 +21,7 @@ const tools = [
 
 function Brand({ small = false }) {
   return <a className={`brand ${small ? 'brand-small' : ''}`} href="./index.html" aria-label="Pedro Gomes, voltar ao início">
-    <img src="./brand-mark.svg" alt="" width="34" height="34" />
+    <img src={small ? './brand-mark-light.svg' : './brand-mark.svg'} alt="" width="34" height="34" />
     <span>Pedro Gomes<span className="brand-period">.</span></span>
   </a>;
 }
