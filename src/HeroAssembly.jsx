@@ -61,7 +61,13 @@ export default function HeroAssembly() {
     };
     const frame = requestAnimationFrame(build);
     let resizeTimer;
-    const resize = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 250); };
+    let previousWidth = hero.clientWidth;
+    const resize = () => {
+      if (hero.clientWidth === previousWidth) return;
+      previousWidth = hero.clientWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 250);
+    };
     window.addEventListener('resize', resize);
     return () => { cancelAnimationFrame(frame); clearTimeout(resizeTimer); window.removeEventListener('resize', resize); tl?.kill(); gsap.set(select('.hero-word, .build-card, .hero-copy, .hero-actions, .hero-footnote, .agent-cursor'), { clearProps: 'all' }); };
   }, [run]);
