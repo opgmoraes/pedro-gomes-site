@@ -6,6 +6,8 @@ export const profile = {
   linkedin: '',
   instagram: '',
   photo: '',
+  forBuildersInstagram: '',
+  orcaUrl: '',
 };
 
 export function whatsappUrl(message = 'Olá, Pedro! Quero conversar sobre um projeto.') {
@@ -13,3 +15,4 @@ export function whatsappUrl(message = 'Olá, Pedro! Quero conversar sobre um pro
   const digits = profile.whatsapp.replace(/\D/g, '');
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
+

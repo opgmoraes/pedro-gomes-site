@@ -1,0 +1,18 @@
+.pg-bio{display:grid;grid-template-columns:1fr 1fr;background:#f6f4ef;color:#191b20;min-height:100svh}
+.pg-portrait{position:sticky;top:0;height:100svh;isolation:isolate;display:flex;align-items:flex-end;background:#303d49;color:white;overflow:hidden}
+.pg-portrait>img,.pg-portrait:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.pg-portrait:after{content:"";background:linear-gradient(0deg,#101623ed,transparent 85%);z-index:-1}
+.pg-portrait>div{padding:clamp(24px,5vw,88px)}
+.pg-bio h1,.pg-bio h3{font-family:Syne,Arial,sans-serif;line-height:.91;letter-spacing:-.065em;margin:0}
+.pg-bio h1{font-size:clamp(64px,8vw,148px);color:white}.pg-bio h1 span{color:#b9bbff}
+.pg-portrait p{font-size:clamp(16px,1.45vw,22px);line-height:1.45;max-width:32ch;margin:20px 0 0}
+.pg-shelf{width:min(100%,760px);margin:auto;padding:clamp(24px,4vw,72px)}
+.pg-bio h2{font:600 16px Onest,Arial,sans-serif;display:flex;align-items:center;gap:16px;margin:0 0 18px}.pg-bio h2:after{content:"";height:1px;background:#d8d6d0;flex:1}
+.pg-cover{position:relative;display:flex;align-items:flex-end;padding:6%;aspect-ratio:2;overflow:hidden;border-radius:20px;margin:0 0 16px;isolation:isolate}
+.pg-cover>svg:first-child{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pg-cover.builders{background:#d5ed81;color:#465b23}.pg-cover.orca{background:#182b48;color:#799dbc}
+.pg-cover h3{color:#202918;font-size:clamp(32px,4vw,72px);max-width:62%}.pg-cover.orca h3{color:#f5f6fc}
+.pg-cover .cover-arrow{position:absolute;right:5%;top:10%}
+.pg-links{margin-top:36px}.pg-links a{display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid #d8d6d0}.pg-links a svg{width:18px;transition:transform .2s}.pg-links a:hover svg{transform:translate(2px,-2px)}
+@media(max-width:760px){.pg-bio{display:block}.pg-portrait{position:relative;height:clamp(285px,48svh,480px)}.pg-portrait img{object-position:center 45%}.pg-shelf{padding:24px 18px 42px}.pg-cover h3{font-size:clamp(34px,8vw,58px)}}
+@media(prefers-reduced-motion:no-preference){.pg-portrait>div{animation:pg-rise .65s ease-out both}.pg-cover.entered{animation:pg-rise .6s ease-out both}.pg-cover.entered>svg:first-child{animation:pg-pan 1s ease-out both}@keyframes pg-rise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes pg-pan{from{transform:scale(1.09) translateX(2%)}to{transform:none}}}

@@ -1,3 +1,4 @@
+import Bio from './Bio.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import gsap from 'gsap';
@@ -117,29 +118,6 @@ function Home() {
 
 function Footer() { return <footer className="site-footer"><div className="section-shell footer-inner"><Brand small/><p>Agentes de IA e sistemas sob medida.</p><div><a href="./index.html#solucoes">Soluções</a><a href="./index.html#fluxos">Fluxos</a><a href="./index.html#processo">Processo</a><a href="./bio.html">Links</a></div><small>© {new Date().getFullYear()} Pedro Gomes</small></div></footer>; }
 
-function BioLink({ href, icon, eyebrow, title, description, className = '', external = false }) {
-  return <a className={`bio-link ${className}`} href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
-    <div className="bio-link-top">{icon}<ArrowUpRight size={18}/></div>
-    <div><strong>{title}</strong><p>{description}</p></div>
-  </a>;
-}
-
-function Bio() {
-  return <main className="bio-page section-shell">
-    <div className="bio-top"><div className="bio-portrait">{profile.photo ? <img src={profile.photo} alt="Pedro Gomes"/> : <img src="./brand-mark.svg" alt=""/>}</div><div><span className="bio-hello">DESENVOLVEDOR INDEPENDENTE</span><h1>Pedro Gomes<span>.</span></h1><p>Crio agentes de WhatsApp, CRMs e sistemas por encomenda. Trabalho sozinho e cuido pessoalmente de cada projeto.</p></div></div>
-    
-    <ProjectLink/><div className="bio-bento">
-      <BioLink className="bio-feature" href="./index.html" icon={<Globe2 size={21}/>} eyebrow="PORTFÓLIO" title="Conheça meu trabalho" description="Minha página completa, com serviços, processo e exemplos visuais."/>
-      <BioLink href="./index.html#fluxos" icon={<Workflow size={21}/>} eyebrow="AGENTES DE IA" title="Fluxos em ação" description="Atendimento, SDR e avaliações em três exemplos ilustrativos."/>
-      <BioLink href="./index.html#solucoes" icon={<PanelTop size={21}/>} eyebrow="SISTEMAS" title="Software sob medida" description="CRMs, dashboards, sites e integrações pensados para cada rotina."/>
-      <BioLink className="bio-work" href="./index.html#processo" icon={<Code2 size={21}/>} eyebrow="BASTIDORES" title="Como eu trabalho" description="Da primeira conversa à versão funcionando."/>
-      {profile.whatsapp && <BioLink href={whatsappUrl()} icon={<MessageCircle size={21}/>} eyebrow="CONTATO" title="Fale comigo" description="Abra uma conversa no WhatsApp." external/>}
-      {profile.email && <BioLink href={`mailto:${profile.email}`} icon={<Mail size={21}/>} eyebrow="CONTATO" title="Envie um e-mail" description={profile.email}/>}
-      {profile.github && <BioLink href={profile.github} icon={<Github size={21}/>} eyebrow="CÓDIGO" title="GitHub" description="Projetos e código." external/>}
-    </div>
-    {(profile.linkedin || profile.instagram) && <div className="bio-socials">{profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={14}/></a>}{profile.instagram && <a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <ExternalLink size={14}/></a>}</div>}
-  </main>;
-}
-
 createRoot(document.getElementById('root')).render(location.pathname.endsWith('/bio.html') ? <Bio/> : <Home/>);
+
 
