@@ -1,7 +1,7 @@
 export const profile = {
   displayName: 'Pedro Gomes',
   whatsapp: '5561936182176',
-  email: '',
+  email: 'pedrogm.dev@gmail.com',
   github: '',
   linkedin: '',
   instagram: '',
