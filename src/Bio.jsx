@@ -22,14 +22,14 @@ function Cover({project}) {
     return () => observer.disconnect();
   }, []);
   const Tag = project.url ? 'a' : 'article';
-  return <Tag className={'pg-cover '+project.id} ref={ref} href={project.url || undefined}>
+  return <Tag className={'pg-cover '+project.id} ref={ref} href={project.url || undefined} target={project.url ? '_blank' : undefined} rel={project.url ? 'noreferrer' : undefined}>
     <svg aria-hidden="true" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
       {project.id === 'builders' ? <g fill="none" stroke="currentColor" strokeWidth="3">
         {Array.from({length: 19}, (_,i)=><path key={i} d={`M ${330+i*11} 415 l 166 -290 l 102 55 l 98 -170`}/>)}
       </g> : <g fill="none" stroke="currentColor" strokeWidth="3">
         {Array.from({length: 29}, (_,i)=><path key={i} d={`M ${120+i*8} 430 C 430 350, 550 ${285-i*7}, 595 ${180-i*5} S 620 ${275-i*5}, 890 ${95-i*4}`}/>)}
       </g>}
-    </svg><h3>{project.name}</h3>{project.url && <ArrowUpRight className="cover-arrow" aria-hidden="true"/>}
+    </svg><div className="pg-cover-content"><span>{project.id === 'builders' ? 'Comunidade e criação' : 'Produto digital'}</span><h3>{project.name}</h3><p>{project.url ? 'Conhecer projeto' : 'Uma prévia do que estou construindo'}</p></div>{project.url && <ArrowUpRight className="cover-arrow" aria-hidden="true"/>}
   </Tag>;
 }
 
@@ -39,15 +39,15 @@ export default function Bio() {
   return <main className="pg-bio">
     <section className="pg-portrait">
       <img src={profile.photo || './bio-media/workspace.jpg'} alt="" />
-      <div><h1>Pedro<br/>Gomes<span>.</span></h1><p>Desenvolvo agentes de IA e sistemas sob medida.</p></div>
+      <div className="pg-portrait-copy"><span className="pg-eyebrow">DESENVOLVEDOR INDEPENDENTE</span><h1>Pedro<br/>Gomes<span>.</span></h1><p>Crio agentes de IA, automações e sistemas sob medida.</p></div>
     </section>
-    <div className="pg-shelf"><section><h2>Meus projetos</h2>
+    <div className="pg-shelf"><section><h2 className="pg-section-heading">O que estou construindo</h2>
       {projects.map(p=><Cover key={p.id} project={p}/>)}
     </section><section className="pg-contact" aria-label="Conversar sobre um projeto">
       <div className="pg-contact-art" aria-hidden="true"><span className="pg-contact-orbit orbit-one"/><span className="pg-contact-orbit orbit-two"/><span className="pg-contact-orbit orbit-three"/><span className="pg-contact-core">PG</span></div>
       <div className="pg-contact-copy"><p>Quer conhecer meu trabalho?</p><h2>Vamos conversar<br/>sobre sua ideia.</h2>
       {contactUrl ? <a className="pg-contact-button" href={contactUrl} target="_blank" rel="noreferrer">Ver projetos no WhatsApp <ArrowUpRight size={20}/></a> : <span className="pg-contact-pending">Contato direto em breve</span>}</div>
-    </section><section className="pg-links"><h2>Mais sobre mim</h2>
+    </section><section className="pg-links"><h2 className="pg-section-heading">Encontre-me por aqui</h2>
       <a href="./index.html">Conheça meu trabalho <ArrowUpRight/></a>
       {links.map(([label,url])=><a key={label} href={url}>{label}<ArrowUpRight/></a>)}
     </section></div>
