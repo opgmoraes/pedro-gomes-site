@@ -38,6 +38,8 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      - name: Aguardar disponibilidade do artefato
+        run: sleep 12
       - name: Publicar no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
