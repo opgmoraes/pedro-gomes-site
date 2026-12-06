@@ -279,3 +279,10 @@ h1,h2,h3,.brand,.bio-link strong{font-family:'Syne',Arial,sans-serif}
   .hero h1 .hero-accent { margin-inline-start: .2em; }
   .hero-copy { max-width: 34ch; text-wrap: pretty; }
 }
+:root{color:#f3f0ec;background:#0c0d10;--blue:#f1a675;--ink:#f3f0ec;--muted:#a9a7a5}
+body{background:#0c0d10;color:#f3f0ec}
+.site-header{background:#17181bd9;border-color:#ffffff20;box-shadow:0 18px 45px #0006}.brand,.desktop-nav a,.mobile-nav a{color:#f3f0ec}.brand-period{color:#ef9a62}.header-cta,.button-dark{background:#ef9a62;color:#17100e}.header-cta:hover,.button-dark:hover{background:#ffb588;color:#17100e}
+.hero{background:radial-gradient(ellipse at 50% 54%,#3b2119 0,#0c0d10 58%);color:#f3f0ec}.hero h1,.hero h1 span{color:#f3f0ec}.hero .hero-accent{color:#efa16b}.hero-copy,.hero-footnote{color:#c7c1bc}.hero-content{position:relative;z-index:2}
+.solutions-section,.process-section,.tools-section,.faq-section{color:#f3f0ec}.solutions-section .section-heading p,.process-section .section-heading p,.faq-list p,.solution-card p,.process-grid p{color:#b4b0ac}
+.solution-card,.process-grid>div,.faq-list details{background:#17181b;border-color:#333033;color:#f3f0ec}.solution-card h3,.process-grid h3,.faq-list summary{color:#f3f0ec}.solution-icon,.process-icon{background:#242024;color:#f1a675}.chip-row span{background:#272529;color:#d6d0cb;border-color:#484044}.solution-copy a,.flow-caption a{color:#f1a675}.flows-section{background:#151416;color:#f3f0ec}.flows-section .section-heading p{color:#b4b0ac}.flow-tabs button{color:#d7d1cc}.about-strip{background:#2b1b18;color:#f3f0ec}.about-strip p{color:#c9bbb6}.tools-heading p{color:#b4b0ac}.site-footer{background:#08090b;color:#f3f0ec}
+@media(max-width:700px){.hero{background:radial-gradient(ellipse at 50% 40%,#372019 0,#0c0d10 65%)}.site-header{background:#17181bee}}

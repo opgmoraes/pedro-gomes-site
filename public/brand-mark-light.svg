@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-labelledby="title">
-  <title id="title">Pedro Gomes — monograma PG em fundo escuro</title>
-  <defs>
-    <mask id="cut">
-      <rect width="320" height="400" fill="#fff"/>
-      <path d="M82 81c0-6 6-9 12-7l61 24c18 7 20 24 2 32l-61 29c-7 3-14-1-14-8z" fill="#000"/>
-      <path d="M27 307c7-22 27-43 62-60l199-87v21L97 268c-34 16-57 36-70 66z" fill="#000"/>
-    </mask>
-  </defs>
-  <g mask="url(#cut)">
-    <path d="M28 307V60C28 22 57 3 93 16l134 49c41 15 61 37 61 70 0 26-14 45-45 59L91 263c-35 16-55 32-63 44z" fill="#9FB2FF"/>
-    <path d="M288 180v101h-88c-19 0-31 9-31 25 0 15 11 24 30 24h26v-13h-21c-9 0-15-4-15-11 0-8 6-12 16-12h83v56c0 30-22 49-53 49H130c-59 0-94-27-94-66 0-30 18-52 55-69z" fill="#FFFFFF"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="P, marca de Pedro Gomes"><path fill="#f4f1ec" fill-rule="evenodd" d="M147 82 Q150 62 170 62 H288 Q367 62 399 118 Q421 158 408 214 Q392 282 324 303 L240 328 L222 422 Q218 447 194 453 L133 467 Q111 472 102 451 L147 82 Z M213 132 L195 248 L289 220 Q320 211 328 181 Q338 143 304 132 Z"/></svg>
