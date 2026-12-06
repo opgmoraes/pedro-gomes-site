@@ -23,7 +23,7 @@ function Cover({project}) {
   }, []);
   const Tag = project.url ? 'a' : 'article';
   return <Tag className={'pg-cover '+project.id} ref={ref} href={project.url || undefined} target={project.url ? '_blank' : undefined} rel={project.url ? 'noreferrer' : undefined} aria-label={project.id === 'builders' ? 'Conhecer a newsletter For Builders' : undefined}>
-    {project.id === 'builders' ? <img className="pg-cover-image" src="./bio-media/for-builders-banner.webp" alt="For Builders — O futuro não se espera. Se constrói. Assine grátis." loading="lazy"/> : <>
+    {project.id === 'builders' ? <><img className="pg-cover-image" src="./bio-media/for-builders-banner.webp" alt="" loading="lazy"/><div className="pg-builders-copy"><span>NEWSLETTER · IA · STARTUPS · NEGÓCIOS</span><h3>O futuro não se espera.<br/><em>Se constrói.</em></h3><p>Ideias e tendências para quem está criando o que vem a seguir.</p><strong>Conhecer a For Builders <ArrowUpRight size={18}/></strong></div></> : <>
     <svg aria-hidden="true" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
       <g fill="none" stroke="currentColor" strokeWidth="3">
         {Array.from({length: 29}, (_,i)=><path key={i} d={`M ${120+i*8} 430 C 430 350, 550 ${285-i*7}, 595 ${180-i*5} S 620 ${275-i*5}, 890 ${95-i*4}`}/>)}
