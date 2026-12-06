@@ -6,7 +6,7 @@ export const profile = {
   linkedin: '',
   instagram: '',
   photo: '',
-  forBuildersInstagram: '',
+  forBuildersUrl: 'https://opgmoraes.github.io/for-builders/',
   orcaUrl: '',
 };
 

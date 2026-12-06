@@ -4,7 +4,7 @@ import {profile, whatsappUrl} from './config';
 import './bio.css';
 
 const projects = [
-  {name: 'For Builders', id: 'builders', url: profile.forBuildersInstagram},
+  {name: 'For Builders', id: 'builders', url: profile.forBuildersUrl},
   {name: 'Orca', id: 'orca', url: profile.orcaUrl}
 ];
 
@@ -22,14 +22,13 @@ function Cover({project}) {
     return () => observer.disconnect();
   }, []);
   const Tag = project.url ? 'a' : 'article';
-  return <Tag className={'pg-cover '+project.id} ref={ref} href={project.url || undefined} target={project.url ? '_blank' : undefined} rel={project.url ? 'noreferrer' : undefined}>
+  return <Tag className={'pg-cover '+project.id} ref={ref} href={project.url || undefined} target={project.url ? '_blank' : undefined} rel={project.url ? 'noreferrer' : undefined} aria-label={project.id === 'builders' ? 'Conhecer a newsletter For Builders' : undefined}>
+    {project.id === 'builders' ? <img className="pg-cover-image" src="./bio-media/for-builders-banner.webp" alt="For Builders — O futuro não se espera. Se constrói. Assine grátis." loading="lazy"/> : <>
     <svg aria-hidden="true" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
-      {project.id === 'builders' ? <g fill="none" stroke="currentColor" strokeWidth="3">
-        {Array.from({length: 19}, (_,i)=><path key={i} d={`M ${330+i*11} 415 l 166 -290 l 102 55 l 98 -170`}/>)}
-      </g> : <g fill="none" stroke="currentColor" strokeWidth="3">
+      <g fill="none" stroke="currentColor" strokeWidth="3">
         {Array.from({length: 29}, (_,i)=><path key={i} d={`M ${120+i*8} 430 C 430 350, 550 ${285-i*7}, 595 ${180-i*5} S 620 ${275-i*5}, 890 ${95-i*4}`}/>)}
-      </g>}
-    </svg><div className="pg-cover-content"><span>{project.id === 'builders' ? 'Comunidade e criação' : 'Produto digital'}</span><h3>{project.name}</h3><p>{project.url ? 'Conhecer projeto' : 'Uma prévia do que estou construindo'}</p></div>{project.url && <ArrowUpRight className="cover-arrow" aria-hidden="true"/>}
+      </g>
+    </svg><div className="pg-cover-content"><span>Produto digital</span><h3>{project.name}</h3><p>{project.url ? 'Conhecer projeto' : 'Uma prévia do que estou construindo'}</p></div>{project.url && <ArrowUpRight className="cover-arrow" aria-hidden="true"/>}</>}
   </Tag>;
 }
 
