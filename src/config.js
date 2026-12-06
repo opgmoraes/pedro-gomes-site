@@ -1,6 +1,6 @@
 export const profile = {
   displayName: 'Pedro Gomes',
-  whatsapp: '',
+  whatsapp: '5561936182176',
   email: '',
   github: '',
   linkedin: '',
@@ -15,4 +15,5 @@ export function whatsappUrl(message = 'Olá, Pedro! Quero conversar sobre um pro
   const digits = profile.whatsapp.replace(/\D/g, '');
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
+
 

@@ -34,6 +34,7 @@ function Cover({project}) {
 }
 
 export default function Bio() {
+  const contactUrl = whatsappUrl('Olá, Pedro! Vi sua bio e quero conversar sobre um projeto.');
   const links = [['WhatsApp',whatsappUrl()],['E-mail',profile.email && 'mailto:'+profile.email],['GitHub',profile.github],['LinkedIn',profile.linkedin],['Instagram',profile.instagram]].filter(([,url])=>url);
   return <main className="pg-bio">
     <section className="pg-portrait">
@@ -42,8 +43,12 @@ export default function Bio() {
     </section>
     <div className="pg-shelf"><section><h2>Meus projetos</h2>
       {projects.map(p=><Cover key={p.id} project={p}/>)}
-    </section><section className="pg-links"><h2>Meu trabalho</h2>
-      <a href="./index.html">Conheça meus serviços <ArrowUpRight/></a>
+    </section><section className="pg-contact" aria-label="Conversar sobre um projeto">
+      <div className="pg-contact-art" aria-hidden="true"><span className="pg-contact-orbit orbit-one"/><span className="pg-contact-orbit orbit-two"/><span className="pg-contact-orbit orbit-three"/><span className="pg-contact-core">PG</span></div>
+      <div className="pg-contact-copy"><p>Tem uma ideia em mente?</p><h2>Vamos construir<br/>algo juntos.</h2>
+      {contactUrl ? <a className="pg-contact-button" href={contactUrl} target="_blank" rel="noreferrer">Conversar no WhatsApp <ArrowUpRight size={20}/></a> : <span className="pg-contact-pending">Contato direto em breve</span>}</div>
+    </section><section className="pg-links"><h2>Mais sobre mim</h2>
+      <a href="./index.html">Conheça meu trabalho <ArrowUpRight/></a>
       {links.map(([label,url])=><a key={label} href={url}>{label}<ArrowUpRight/></a>)}
     </section></div>
   </main>;
