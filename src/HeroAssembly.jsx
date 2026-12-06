@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { Check, Code2, Mail, MessageCircle, MousePointer2, Sparkles, Workflow } from 'lucide-react';
 
 const agents = [
-  ['#f04b4b', 'Ideia'], ['#f3f1ee', 'Fluxo'], ['#b82736', 'Texto'],
+  ['#4169f5', 'Ideia'], ['#f3f1ee', 'Fluxo'], ['#b82736', 'Texto'],
   ['#7e8997', 'Código'], ['#db8d93', 'Revisão'],
 ];
 
@@ -49,7 +49,7 @@ export default function HeroAssembly() {
         tl.fromTo(target, { x: index < 3 ? (compact ? 0 : (index % 2 ? 20 : -20)) : (index % 2 ? 52 : -52), y: index < 3 ? 10 : 18, rotation: index < 3 ? 0 : (index % 2 ? 3 : -3), autoAlpha: index < 3 ? .38 : 0, scale: .94 },
           { x: 0, y: 0, rotation: 0, autoAlpha: 1, scale: 1, duration: .52, ease: 'back.out(1.4)' }, at + .28);
         tl.to(cursor, { scale: .78, duration: .08, yoyo: true, repeat: 1 }, at + .47);
-        if (index === 2) tl.to(target, { color: '#f04b4b', duration: .22 }, at + .68);
+        if (index === 2) tl.to(target, { color: '#4169f5', duration: .22 }, at + .68);
       });
       tl.to(select('.hero-copy, .hero-actions, .hero-footnote'), { autoAlpha: 1, y: 0, duration: .5, stagger: .12, ease: 'power2.out' }, 2.05);
       tl.to(cursors, { autoAlpha: 0, duration: .3, stagger: .04 }, 3.15);
