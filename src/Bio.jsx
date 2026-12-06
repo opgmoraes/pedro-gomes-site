@@ -38,7 +38,7 @@ export default function Bio() {
   return <main className="pg-bio">
     <section className="pg-portrait">
       <img src={profile.photo || './bio-media/workspace.jpg'} alt="" />
-      <div><h1>Pedro<br/>Gomes<span>.</span></h1><p>Desenvolvo agentes de IA e sistemas sob medida.</p></div>
+      <div><img className="pg-signature" src="./brand-mark-light.svg" alt=""/><h1>Pedro<br/>Gomes<span>.</span></h1><p>Desenvolvo agentes de IA e sistemas sob medida.</p></div>
     </section>
     <div className="pg-shelf"><section><h2>Meus projetos</h2>
       {projects.map(p=><Cover key={p.id} project={p}/>)}
